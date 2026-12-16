@@ -51,7 +51,7 @@ export default function DevelopersProjects() {
       <section className="w-full px-9.25 pt-15 pb-24">
         <div className="grid grid-cols-1 gap-x-5 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
           {developer.projects.map((p) => {
-            const to = `/developers/${developer.slug}/${p.id}`;
+            const to = `/developers/${developer.slug}/${p.slug}`;
             return (
               <article
                 key={p.id}

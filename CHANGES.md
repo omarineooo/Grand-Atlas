@@ -1,4 +1,27 @@
-# What changed in this version
+
+## Project pages fixed (16 Dec)
+
+Two bugs were breaking the project pages:
+
+1. **Every developer project page said "Project not found".** The projects in `src/data/developersData.js` had no `id`,
+   so each card linked to `/developers/<slug>/undefined`. Every project now gets an `id` (1–5 inside its developer)
+   and a `slug`, the cards link to `/developers/palm-hills/badya` style URLs, and the page still accepts the old
+   numeric form (`/developers/palm-hills/2`).
+2. **Project pages showed a single image.** `images` was empty for all 44 developer projects and all 5 zone
+   projects, so the strip fell back to the cover only. Every project now has a 6-photo gallery: its own cover plus
+   five photos (living, kitchen, bedroom, bathroom, exterior). Coastal projects (North Coast, Ras El Hekma,
+   Sokhna) get the sea-view set. The thumbnails are clickable, same as on the unit pages.
+
+Also in this version:
+
+- The "At a glance" numbers are no longer identical on every project. Plot size comes from the acreage already in
+  the data, and lakes/playgrounds/schools are derived from the unit count. Still illustrative, like the rest of the
+  numbers in the demo.
+- Zone project pages now show the same units/gyms as their card on `/zones/projects`.
+- `src/data/gallerySets.js` is new: it exposes the five-photo sets from `src/assets/properties/gallery/u01…u22`.
+  To give a project different photos, fill its `images` array in the data file and it is used as is.
+- `.gitignore` now ignores `.env` (and `.env.*`), so the API URL in it never gets pushed.
+
 
 ## 1. Property galleries — 5 photos for every unit
 
@@ -71,8 +94,6 @@ deleted, and every import is updated.
 
 ## 5. Still open
 
-- Zone project pages (`/zones/projects/:id`) still show only the cover image — their galleries
-  (`ZONE_PROJECT_EXTRAS.images`) are still empty.
 - The Contact form does not send anywhere (it just clears the fields).
 - The "Register" button and the newsletter field in the footer are visual only.
 - Project statistics (units, gyms, areas) are illustrative, as noted above.

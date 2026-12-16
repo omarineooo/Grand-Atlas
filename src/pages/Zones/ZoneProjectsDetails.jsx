@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import SectionTitle from "../../Components/SectionTitle";
+import ProjectGallery from "../../Components/ProjectGallery";
 import { ZONE_PROJECTS } from "../../data/zoneProjects";
 import {
   ZONE_PROJECT_EXTRAS,
@@ -10,7 +11,6 @@ import {
 export default function ZoneProjectsDetails() {
   const { id } = useParams();
   const project = ZONE_PROJECTS.find((p) => p.id === Number(id));
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
@@ -27,16 +27,16 @@ export default function ZoneProjectsDetails() {
   }
 
   const extra = { ...DEFAULT_ZONE_EXTRAS, ...ZONE_PROJECT_EXTRAS[project.id] };
-  const gallery = extra.images.length ? extra.images : [project.img];
-  const [mainImage, ...thumbs] = gallery;
+  const gallery = (extra.images || []).length ? extra.images : [project.img];
 
+  // الأرقام دي هي نفس اللي على الكارت في صفحة المشاريع
   const glance = [
     `Plot size ca.: ${extra.plot.toLocaleString()} m²`,
     `Living area ca.: ${extra.living.toLocaleString()} m²`,
-    `Units: ${extra.units.toLocaleString()}`,
+    `Units: ${project.units.toLocaleString()}`,
     `Man made Lakes: ${extra.lakes}`,
     `Playground: ${extra.playgrounds}`,
-    `Public gyms: ${extra.gyms}`,
+    `Public gyms: ${project.gyms}`,
     `Schools: ${extra.schools}`,
   ];
 
@@ -45,28 +45,12 @@ export default function ZoneProjectsDetails() {
       <SectionTitle title={`${project.title} Project`} />
 
       <section className="w-full px-9.25 mt-10 pb-24">
-        {/* ===== الصورة الكبيرة ===== */}
-        <div className="h-[560px] rounded-2xl overflow-hidden bg-[#c9b9a6] shadow-[0_2px_10px_rgba(0,0,0,0.18)]">
-          {mainImage && (
-            <img src={mainImage} alt={project.title} className="w-full h-full object-cover" />
-          )}
-        </div>
-
-        {/* ===== 5 صور صغيرة ===== */}
-        {thumbs.length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-3">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <div
-              key={i}
-              className="flex-1 basis-0 min-w-[150px] h-[180px] rounded-lg overflow-hidden bg-[#c9b9a6] shadow-[0_2px_10px_rgba(0,0,0,0.18)]"
-            >
-              {thumbs[i] && (
-                <img src={thumbs[i]} alt={`${project.title} ${i + 1}`} className="w-full h-full object-cover" />
-              )}
-            </div>
-          ))}
-        </div>
-        )}
+        {/* ===== الصورة الكبيرة + 5 صور صغيرة (دوس على أي صورة تظهرها فوق) ===== */}
+        <ProjectGallery
+          key={id}
+          images={gallery}
+          title={project.title}
+        />
 
         {/* ===== العنوان + لوجو المطور ===== */}
         <div className="mt-14 flex flex-wrap items-start justify-between gap-6">
@@ -111,6 +95,13 @@ export default function ZoneProjectsDetails() {
             <p className="mt-6 font-lato text-xl text-[#847D7D] leading-9">
               {extra.overview || project.description}
             </p>
+
+            <Link
+              to="/zones/projects"
+              className="mt-12 inline-flex items-center gap-2 font-lato text-sm text-[#8E1616] border border-[#8E1616] rounded px-6 py-2 transition hover:bg-[#8E1616] hover:text-white"
+            >
+              ← All zone projects
+            </Link>
           </div>
         </div>
       </section>

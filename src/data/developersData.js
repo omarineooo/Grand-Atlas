@@ -1,3 +1,5 @@
+import { buildGallery, isCoastal } from "./gallerySets";
+
 // بيانات المطورين ومشاريعهم
 // الصور: assets/properties/dev-01..09 (صورة كارت المطور) و dev-project-01..44 (صور المشاريع)
 // ملاحظة: أسماء المطورين والمشاريع حقيقية، أما الأرقام (عدد الوحدات/الجيم/المساحة)
@@ -48,7 +50,7 @@ export const DEFAULT_PROJECT_EXTRAS = {
   overview: "",
 };
 
-export const developers = [
+const developersData = [
   {
     slug: "palm-hills",
     name: "Palm Hills Developments",
@@ -492,3 +494,40 @@ export const developers = [
     ],
   },
 ];
+
+const slugify = (text) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+// المساحة مكتوبة في الداتا بالأكر، والـ plot بالمتر المربع
+const acresOf = (area) => Number(String(area).replace(/[^0-9.]/g, "")) || 120;
+
+// كل مشروع بياخد id (1..5 جوه المطور) و slug للرابط، وجاليري 6 صور،
+// وأرقام إضافية مشتقة من عدد الوحدات والمساحة (تقديرية للعرض زي باقي الأرقام)
+const normalizeProject = (project, seed, index) => {
+  const plot = Math.round((acresOf(project.area) * 4047) / 100) * 100;
+
+  return {
+    ...project,
+    id: index + 1,
+    slug: slugify(project.title),
+    plot,
+    living: Math.round((plot * 0.42) / 100) * 100,
+    lakes: clamp(Math.round(project.units / 4000), 1, 6),
+    playgrounds: clamp(Math.round(project.units / 900), 2, 12),
+    schools: clamp(Math.round(project.units / 2500), 1, 8),
+    images: buildGallery(project.img, seed, project.location),
+    coastal: isCoastal(project.location),
+  };
+};
+
+export const developers = developersData.map((developer, devIndex) => ({
+  ...developer,
+  projects: developer.projects.map((project, index) =>
+    normalizeProject(project, devIndex * 5 + index, index)
+  ),
+}));

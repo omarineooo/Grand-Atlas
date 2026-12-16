@@ -1,3 +1,6 @@
+import { ZONE_PROJECTS } from "./zoneProjects";
+import { buildGallery } from "./gallerySets";
+
 // logo: استورد لوجو المطور وحطه هنا
 // images: [الصورة الكبيرة, ...5 صور صغيرة]
 export const ZONE_PROJECT_EXTRAS = {
@@ -53,3 +56,12 @@ export const DEFAULT_ZONE_EXTRAS = {
   plot: 0, living: 0, units: 0, lakes: 0, playgrounds: 0, gyms: 0, schools: 0,
   logo: "", images: [], overview: "",
 };
+
+// الصور بتتبني أوتوماتيك: صورة الكارت (الكبيرة) + 5 صور جاليري من فولدرات الوحدات.
+// لو عايز صور مختلفة لمشروع، املا images بنفسك وهنستخدمها زي ما هي.
+Object.entries(ZONE_PROJECT_EXTRAS).forEach(([id, entry], index) => {
+  const project = ZONE_PROJECTS.find((p) => p.id === Number(id));
+  if (project && (!entry.images || entry.images.length === 0)) {
+    entry.images = buildGallery(project.img, index, project.zone);
+  }
+});
