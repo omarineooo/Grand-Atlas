@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --font-lato: "Lato", sans-serif;
+  --font-playfair: "Playfair Display", serif;
+}
+.swiper-pagination-bullet {
+  background: #d1d5db;
+  opacity: 1;
+}
+
+.swiper-pagination-bullet-active {
+  background:#8E1616;
+  width: 36px;
+  border-radius: 9999px;
+}
+
